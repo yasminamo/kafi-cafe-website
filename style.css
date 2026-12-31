@@ -1,0 +1,2335 @@
+:root {
+    --green: #4A6136;
+    --beige: #EEEAE3;
+    --dark: #262619;
+    --teal: #2D3D40;
+    --body: rgba(2,40,40,.62)
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #2A2A2A;
+    font-family: "Roboto",system-ui,sans-serif;
+    overflow-x: hidden
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block
+}
+
+h1, h2, h3, h6, p {
+    margin: 0
+}
+
+a:focus-visible {
+    outline: 3px solid #C0AA7D;
+    outline-offset: 3px
+}
+
+/* ---------- buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: var(--green);
+    color: #fff;
+    border: 1px solid var(--green);
+    border-radius: 50px;
+    font: 500 14px "Roboto",sans-serif;
+    text-decoration: none;
+    transition: .25s
+}
+
+    .btn:hover {
+        background: #3c5030;
+        border-color: #3c5030
+    }
+
+    .btn.ghost {
+        background: transparent;
+        color: var(--teal);
+        border: 1.5px solid var(--teal);
+        font: 400 14px "Poltawski Nowy",serif;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        border-radius: 25px;
+        padding: 7px 20px
+    }
+
+        .btn.ghost:hover {
+            background: var(--teal);
+            color: #fff
+        }
+
+        .dark .btn.ghost, .btn.ghost.light {
+            color: #fff;
+            border-color: #fff
+        }
+
+            .dark .btn.ghost:hover, .btn.ghost.light:hover {
+                background: #fff;
+                color: var(--dark)
+            }
+
+/* ---------- header: in the original the header is just the logo floating over the hero ---------- */
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: transparent;
+    border: 0;
+    backdrop-filter: none
+}
+
+.bar {
+    width: 100%;
+    margin: 0;
+    padding: 38px 4.3vw;
+    display: flex;
+    align-items: center
+}
+
+.brand img {
+    width: 75px;
+    height: auto;
+    mix-blend-mode: multiply
+}
+/* remove the next 2 lines if you want to keep the nav menu + header button */
+.menu, .btn.small {
+    display: none
+}
+
+/* ---------- hero ---------- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    background: url(assets/Sunlit-Coastal-Cafe-Retreat.png) center/cover no-repeat,#c9b98f
+}
+
+.hero-in {
+    width: 100%;
+    margin: 0;
+    padding: 0 4.3vw 270px 7vw;
+}
+
+.hero h1 {
+    font-family: "Playfair Display",Georgia,serif;
+    font-weight: 600;
+    font-size: 60px;
+    line-height: 1.15;
+    letter-spacing: 7.8px;
+    color: #2A2A2A;
+    max-width: none
+}
+
+    .hero h1 span {
+        color: #4A6136
+    }
+
+.hero-sub {
+    margin: 15px 0 18px;
+    font: italic 600 14px "Roboto Flex","Roboto",sans-serif;
+    color: #2A2A1F;
+}
+.hero .btn {
+    padding: 12px 24px;
+    border-radius: 15px;
+    font: 500 15px "Roboto",sans-serif;
+}
+
+/* ---------- rows ---------- */
+.row {
+    padding: 70px 5vw
+}
+
+    .row.beige {
+        background: var(--beige)
+    }
+
+    .row.waves {
+        position: relative;
+        overflow: hidden;
+        padding: 55px 5vw;
+        background: url(assets/Minimalist-Beige-Abstract-Waves.png) center/cover no-repeat,#f3e8dc
+    }
+        /* big olive circle with light ring on the left */
+        .row.waves::before {
+            content: "";
+            position: absolute;
+            left: -190px;
+            top: -60px;
+            width: 540px;
+            height: 540px;
+            border-radius: 50%;
+            background: #9aa086;
+            box-shadow: 0 0 0 14px rgba(255,255,255,.45);
+            pointer-events: none
+        }
+
+    .row.dark {
+        background: var(--dark);
+        padding: 64px 5vw
+    }
+
+.row-in {
+    position: relative;
+    width: min(1420px,100%);
+    margin: 0 auto;
+    display: flex;
+    gap: 150px;
+    align-items: center
+}
+
+    .row-in .copy {
+        flex: 1 1 50%
+    }
+
+    .row-in .pic {
+        flex: 0 0 40%;
+        min-height: 370px;
+        border-radius: 0;
+        background: var(--img) center/contain no-repeat
+    }
+
+.row.waves .row-in {
+    width: min(1331px,100%);
+    padding-left: clamp(40px,7vw,120px) /* increase this to push the drinks section further from the left */
+}
+
+.row.waves .pic {
+    min-height: 455px;
+    flex-basis: 41%
+}
+
+.row.dark .row-in {
+    width: min(1331px,100%)
+}
+
+.row.dark .pic, .row-in .pic.tall {
+    min-height: 540px;
+    flex-basis: 47%;
+    background-size: cover
+}
+
+.copy p {
+    font: 400 20px/36px "Poltawski Nowy",Georgia,serif;
+    letter-spacing: .03em;
+    color: var(--body);
+    text-align: justify;
+    margin-bottom: 34px
+}
+
+.copy h2 {
+    font: 700 clamp(34px,2.8vw,54px)/1.17 "Poltawski Nowy",Georgia,serif;
+    letter-spacing: .04em;
+    color: var(--teal);
+    margin-bottom: 34px
+}
+
+.eyebrow {
+    font: 700 16px "Roboto",sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 18px
+}
+
+.gold {
+    color: #B39B6B
+}
+
+.sand {
+    color: #C7B27F
+}
+
+.soft {
+    color: rgba(255,255,255,.85)
+}
+
+.waves .copy {
+    max-width: 470px
+}
+
+    .waves .copy p {
+        color: #716B50
+    }
+
+.dark h2 {
+    color: #fff
+}
+
+.dark .copy p {
+    color: rgba(255,255,255,.8);
+    max-width: 425px
+}
+
+.dark .copy {
+    max-width: 430px
+}
+
+.copy > :last-child {
+    margin-bottom: 0
+}
+
+/* ---------- locations ---------- */
+.loc {
+    width: min(1500px,100%);
+    justify-content: space-between;
+    gap: 60px
+}
+
+    .loc .copy {
+        flex: 0 0 530px
+    }
+
+        .loc .copy h2 {
+            font-size: clamp(34px,2.8vw,54px)
+        }
+
+.places {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 148px;
+    align-items: flex-start
+}
+
+    .places figure {
+        margin: 0;
+        position: relative
+    }
+
+        .places figure:first-child {
+            width: 298px;
+            margin-top: 54px
+        }
+
+        .places figure:last-child {
+            width: 198px
+        }
+
+    .places img {
+        width: 100%;
+        object-fit: cover;
+        border-radius: 0
+    }
+
+    .places figure:first-child img {
+        aspect-ratio: 4/3
+    }
+
+    .places figure:last-child img {
+        aspect-ratio: 2/3
+    }
+
+    .places h3 {
+        position: relative;
+        padding-left: 42px;
+        font: 500 20px "Roboto",sans-serif;
+        text-transform: none;
+        color: #222;
+        margin: 18px 0 6px
+    }
+
+        .places h3::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 1px;
+            width: 22px;
+            height: 28px;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path fill='%23B39B6B' d='M172.3 501.7C27 291 0 269.4 0 192 0 86 86 0 192 0s192 86 192 192c0 77.4-27 99-172.3 309.7-9.5 13.8-29.9 13.8-39.4 0zM192 272a80 80 0 1 0 0-160 80 80 0 0 0 0 160z'/></svg>") center/contain no-repeat
+        }
+
+    .places span {
+        display: block;
+        padding-left: 42px;
+        font: 400 17px/1.5 "Roboto",sans-serif;
+        color: #6b6b6b
+    }
+
+/* ---------- gallery ---------- */
+.gallery {
+    padding: 50px 0 40px;
+    text-align: left
+}
+    /* label (GALLARY) + title (Moments...) both start at the same left edge, stacked */
+    .gallery > *:not(.tiles) {
+        display: block;
+        padding-left: 50px;
+        padding-right: 50px;
+        text-align: left;
+        margin-left: 0;
+        margin-right: 0
+    }
+
+        .gallery > *:not(.tiles) * {
+            text-align: left;
+            margin-left: 0
+        }
+
+    .gallery .eyebrow, .gallery h6 {
+        display: block;
+        font: 700 16px "Roboto",sans-serif;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        color: #2F4F4F;
+        margin: 0 0 4px
+    }
+
+.g-title {
+    font: 700 32px "Poetsen One",sans-serif;
+    text-transform: capitalize;
+    color: #2F4F4F;
+    margin: 0 0 36px
+}
+
+.tiles {
+    display: flex;
+    gap: 6px;
+    padding: 0 25px
+}
+
+    .tiles div {
+        flex: 1 1 20%;
+        aspect-ratio: 370/437;
+        min-height: 0;
+        background: var(--img) center/cover no-repeat,#d8d0c0
+    }
+
+/* ---------- cta ---------- */
+.cta {
+    min-height: 525px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 5vw;
+    gap: 0;
+    background: linear-gradient(rgba(45,36,28,.8),rgba(45,36,28,.8)),url("assets/Moody Green and Gold Restaurant Interior.png") center/cover no-repeat,#5b4a3a
+}
+
+    .cta h2 {
+        font: italic 700 clamp(32px,2.7vw,50px)/1.15 "Poltawski Nowy",Georgia,serif;
+        letter-spacing: .1em;
+        color: #fff
+    }
+
+    .cta p {
+        font: 400 18px/1.5 "Poltawski Nowy",Georgia,serif;
+        letter-spacing: .2em;
+        color: #fff;
+        margin: 34px 0 30px
+    }
+
+    .cta .btn {
+        background: transparent;
+        color: #fff;
+        border: 1.5px solid #fff;
+        border-radius: 8px;
+        font: 500 16px "Roboto",sans-serif;
+        padding: 10px 22px
+    }
+
+        .cta .btn:hover {
+            background: #fff;
+            color: var(--teal)
+        }
+
+/* ---------- footer: one row (logo | address | social) ---------- */
+.site-footer {
+    background: #fff;
+    padding: 30px 5vw
+}
+
+.foot-grid {
+    width: min(1420px,100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center
+}
+
+    /* hide what we don't need */
+    .copy-bar,
+    .foot-brand p,
+    .foot-grid h4,
+    .foot-grid > div:nth-child(3),
+    .foot-grid > div:nth-child(4) p:nth-of-type(5) {
+        display: none
+    }
+
+    .foot-grid p {
+        margin: 0
+    }
+
+/* 1) logo */
+.foot-brand {
+    justify-self: center
+}
+
+    .foot-brand img {
+        width: 75px;
+        height: auto
+    }
+
+/* 2) address with pin icon */
+.foot-grid > div:nth-child(2) {
+    justify-self: center;
+    position: relative;
+    padding-left: 40px
+}
+
+    .foot-grid > div:nth-child(2)::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 24px;
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path fill='%23262619' d='M172.3 501.7C27 291 0 269.4 0 192 0 86 86 0 192 0s192 86 192 192c0 77.4-27 99-172.3 309.7-9.5 13.8-29.9 13.8-39.4 0zM192 272a80 80 0 1 0 0-160 80 80 0 0 0 0 160z'/></svg>") center/contain no-repeat
+    }
+
+    .foot-grid > div:nth-child(2) p {
+        font: 500 17px/1.8 "Roboto",sans-serif;
+        color: #222
+    }
+
+/* 3) social icons */
+.foot-grid > div:nth-child(4) {
+    justify-self: end;
+    display: flex;
+    gap: 6px
+}
+
+    .foot-grid > div:nth-child(4) a {
+        display: block;
+        width: 40px;
+        height: 40px;
+        font-size: 0; /* hides the text "Facebook" / "Instagram" */
+        border-radius: 10px;
+        transition: .25s
+    }
+
+        .foot-grid > div:nth-child(4) a:hover {
+            opacity: .85;
+            transform: translateY(-2px)
+        }
+
+    .foot-grid > div:nth-child(4) p:nth-of-type(1) a {
+        background: #3b5998 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M14 8h3V4h-3c-2.2 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z'/></svg>") center/22px no-repeat
+    }
+
+    .foot-grid > div:nth-child(4) p:nth-of-type(2) a {
+        background: #d6249f url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='1' fill='white' stroke='none'/></svg>") center/22px no-repeat
+    
+    }
+
+    /* TikTok */
+.foot-grid > div:nth-child(4) p:nth-of-type(3) a {
+    background: #000 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M19.6 7.1a6.7 6.7 0 0 1-4.1-1.4v8.1a5.2 5.2 0 1 1-5.2-5.2c.3 0 .6 0 .9.1v2.8a2.5 2.5 0 1 0 1.5 2.3V2.5h2.8c.2 2 1.8 3.6 4.1 3.8z'/></svg>") center/22px no-repeat;
+}
+
+/* Snapchat */
+.foot-grid > div:nth-child(4) p:nth-of-type(4) a {
+    background: #FFFC00 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' stroke='%23000' stroke-width='.8' d='M12 2.5c-3 0-4.7 2.2-4.7 5.1 0 .7.1 1.5.2 2.2-.5.4-1.1.6-1.8.6-.5 0-.8.3-.8.7 0 .6.8 1 1.6 1.2.4.1.8.2 1 .5-.3.8-1.1 1.5-2.2 1.9-.5.2-.7.6-.4 1 .3.4 1 .5 1.5.6.4.1.5.5.6.9.1.4.4.6.8.5.7-.2 1.4-.3 2.1.1.7.5 1.3 1.1 2.1 1.1s1.4-.6 2.1-1.1c.7-.4 1.4-.3 2.1-.1.4.1.7-.1.8-.5.1-.4.2-.8.6-.9.5-.1 1.2-.2 1.5-.6.3-.4.1-.8-.4-1-1.1-.4-1.9-1.1-2.2-1.9.2-.3.6-.4 1-.5.8-.2 1.6-.6 1.6-1.2 0-.4-.3-.7-.8-.7-.7 0-1.3-.2-1.8-.6.1-.7.2-1.5.2-2.2 0-2.9-1.7-5.1-4.7-5.1z'/></svg>") center/22px no-repeat;
+}
+
+/* ---------- desktop: text on the left, images on the right in every row ---------- */
+@media (min-width:901px) {
+    .row-in .copy, .loc .copy {
+        order: 1
+    }
+
+    .row-in .pic, .loc .places {
+        order: 2
+    }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px) {
+    .row-in {
+        gap: 60px
+    }
+
+    .loc {
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .places {
+        gap: 60px
+    }
+}
+
+@media (max-width:900px) {
+    .bar {
+        padding: 24px 6vw
+    }
+
+    .brand img {
+        width: 64px
+    }
+
+    .hero {
+        min-height: 560px
+    }
+
+    .hero-in {
+        padding: 0 6vw 70px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+        letter-spacing: .1em
+    }
+
+    .hero-sub {
+        font-size: 16px
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 10px 18px
+    }
+
+    .row, .row.waves, .row.dark {
+        padding: 50px 6vw
+    }
+
+    .row-in, .loc {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px
+    }
+
+        .row-in.flip .pic {
+            order: -1
+        }
+
+        .row-in .pic, .row.waves .pic, .row.dark .pic, .row-in .pic.tall {
+            flex-basis: auto;
+            width: 100%;
+            min-height: 300px
+        }
+
+    .row.waves .row-in {
+        padding-left: 0
+    }
+
+    .row.waves::before {
+        width: 300px;
+        height: 300px;
+        left: -160px;
+        top: -90px
+    }
+
+    .copy h2, .loc .copy h2 {
+        font-size: 32px
+    }
+
+    .copy p {
+        font-size: 17px;
+        line-height: 1.7
+    }
+
+    .loc .copy {
+        flex: 1 1 auto
+    }
+
+    .places {
+        width: 100%;
+        gap: 20px
+    }
+
+        .places figure:first-child {
+            width: 55%;
+            margin-top: 0
+        }
+
+        .places figure:last-child {
+            width: 40%
+        }
+
+        .places h3 {
+            font-size: 16px;
+            padding-left: 34px
+        }
+
+        .places span {
+            font-size: 14px;
+            padding-left: 34px
+        }
+
+    .g-title {
+        font-size: 24px;
+        padding: 0 24px
+    }
+
+    .tiles {
+        flex-wrap: wrap;
+        padding: 0 12px
+    }
+
+        .tiles div {
+            flex-basis: calc(50% - 3px)
+        }
+
+    .cta {
+        min-height: 420px
+    }
+
+        .cta h2 {
+            font-size: 26px
+        }
+
+        .cta p {
+            font-size: 14px
+        }
+
+    /* footer on mobile: stacked */
+    .foot-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        justify-items: center
+    }
+
+        .foot-grid > div:nth-child(4) {
+            justify-self: center
+        }
+}
+
+
+/* ===== ABOUT KAFI REDESIGN ===== */
+
+.about-section {
+    background: #EEEAE3;
+    padding: 100px 7%;
+    overflow: hidden;
+    position: relative;
+}
+
+.about-wrap {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 6%;
+}
+
+/* TEXT */
+
+.about-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.about-label {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 35px;
+    color: #4A6136;
+    font: 600 13px "Roboto", sans-serif;
+    letter-spacing: 5px;
+}
+
+.about-label i {
+    display: block;
+    width: 110px;
+    height: 1px;
+    background: #8B896D;
+}
+
+.about-copy h2 {
+    font-family: "Poltawski Nowy", Georgia, serif;
+    font-size: clamp(48px, 5.2vw, 76px);
+    line-height: 1.05;
+    font-weight: 500;
+    color: #262619;
+    margin-bottom: 30px;
+    letter-spacing: -2px;
+}
+
+.about-copy h2 span {
+    display: block;
+    color: #626B43;
+    font-style: italic;
+}
+
+.about-copy p {
+    max-width: 490px;
+    font: 400 19px/1.8 "Poltawski Nowy", Georgia, serif;
+    color: #625F50;
+    text-align: left;
+    letter-spacing: 0;
+}
+
+/* IMAGE */
+
+.about-visual {
+    position: relative;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-visual::before {
+    content: "";
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    right: -15%;
+    top: 0;
+    background: #4A6136;
+    border-radius: 50%;
+    opacity: .9;
+}
+
+.about-arch {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    height: 570px;
+    overflow: hidden;
+    border-radius: 50% 50% 4px 4px / 35% 35% 4px 4px;
+    border: 5px solid #F7F2E9;
+    outline: 1px solid #8B896D;
+    outline-offset: 5px;
+    box-shadow: 0 20px 45px rgba(38,38,25,.12);
+}
+
+.about-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform 1s ease;
+}
+
+.about-arch:hover img {
+    transform: scale(1.04);
+}
+
+/* TABLET & MOBILE */
+
+@media (max-width: 900px) {
+
+    .about-section {
+        padding: 75px 6%;
+    }
+
+    .about-wrap {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-copy h2 {
+        font-size: clamp(43px, 9vw, 60px);
+    }
+
+    .about-copy p {
+        font-size: 17px;
+    }
+
+    .about-visual {
+        min-height: auto;
+    }
+
+    .about-arch {
+        width: 90%;
+        height: 480px;
+    }
+
+    .about-visual::before {
+        width: 85%;
+        height: 85%;
+        right: -5%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .about-section {
+        padding: 65px 6%;
+    }
+
+    .about-label {
+        margin-bottom: 25px;
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .about-label i {
+        width: 65px;
+    }
+
+    .about-copy h2 {
+        font-size: 44px;
+        letter-spacing: -1px;
+    }
+
+    .about-copy p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .about-arch {
+        height: 390px;
+        width: 92%;
+    }
+}
+
+
+
+/* MONTHLY HIGHLIGHTS */
+
+.highlights-section {
+    background: #EEEAE3;
+    padding: 100px 7%;
+    overflow: hidden;
+}
+
+.highlights-heading {
+    text-align: center;
+    margin: 0 auto 55px;
+}
+
+.highlights-heading span {
+    display: block;
+    color: #4A6136;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.highlights-heading h2 {
+    font-family: "Poltawski Nowy", Georgia, serif;
+    color: #262619;
+    font-size: clamp(40px, 5vw, 62px);
+    font-weight: 500;
+    margin: 0 0 15px;
+}
+
+.highlights-heading p {
+    color: #777364;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 auto;
+}
+
+.highlights-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.highlight-card {
+    min-width: 0;
+}
+
+.highlight-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #E4DED2;
+    margin-bottom: 22px;
+}
+
+.highlight-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+}
+
+.highlight-card:hover .highlight-image img {
+    transform: scale(1.06);
+}
+
+.highlight-card h3 {
+    font-family: "Poltawski Nowy", Georgia, serif;
+    color: #4A6136;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.highlight-card p {
+    font-family: "Roboto", sans-serif;
+    color: rgba(38, 38, 25, .7);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.highlights-action {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.highlights-action a {
+    border-radius: 30px;
+    display: inline-block;
+    padding: 15px 35px;
+    background: #4A6136;
+    color: #EEEAE3;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: background .3s ease;
+}
+
+.highlights-action a:hover {
+    background: #354728;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 22px;
+    }
+
+    .highlight-image {
+        height: 280px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .highlights-section {
+        padding: 70px 6%;
+    }
+
+    .highlights-heading {
+        margin-bottom: 35px;
+    }
+
+    .highlights-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .highlight-image {
+        height: 280px;
+    }
+
+    .highlight-card h3 {
+        font-size: 21px;
+    }
+}
+
+/* Adjust Shrimp Fillet Image */
+.highlight-card:first-child .highlight-image img {
+    padding: 35px;
+    box-sizing: border-box;
+}
+
+
+
+/* =================================
+   KAFI FOOD SHOWCASE
+================================= */
+
+.food-showcase {
+    position: relative;
+    padding: 65px 5%;
+    background: #202519;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Background image */
+
+.food-background {
+    position: absolute;
+    inset: -35px;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.food-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(8px);
+    opacity: .55;
+    transform: scale(1.08);
+}
+
+.food-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 28, 19, .45);
+    z-index: -1;
+}
+
+/* Main panel */
+
+.food-panel {
+    max-width: 1250px;
+    margin: auto;
+    padding: 90px 55px 40px;
+    background: #071E18;
+    border-radius: 16px;
+    color: #EEEAE3;
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+
+/* Main layout */
+
+.food-top {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* LEFT CONTENT */
+
+.food-copy {
+    position: relative;
+    padding: 10px 0;
+}
+
+.food-copy h2 {
+    font-family: "Poltawski Nowy", Georgia, serif;
+    font-size: clamp(43px, 4.5vw, 65px);
+    line-height: 1.08;
+    font-weight: 500;
+    color: #EEEAE3;
+    margin: 0 0 22px;
+}
+
+.food-copy p {
+    max-width: 390px;
+    color: rgba(238,234,227,.78);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+
+.food-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.food-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: .5px;
+    transition: .3s ease;
+}
+
+.food-btn-primary {
+    background: #D8D0A7;
+    color: #17251B;
+    border: 1px solid #D8D0A7;
+}
+
+.food-btn-primary:hover {
+    background: #EEEAE3;
+    border-color: #EEEAE3;
+}
+
+.food-btn-outline {
+    color: #EEEAE3;
+    border: 1px solid rgba(238,234,227,.65);
+}
+
+.food-btn-outline:hover {
+    background: #EEEAE3;
+    color: #17251B;
+}
+
+/* TWO HANGING LAMPS */
+
+.food-title-lamps {
+    position: absolute;
+    top: -120px;
+    left: 5px;
+    width: 190px;
+    height: 100px;
+    pointer-events: none;
+}
+
+.food-pendant {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        #A99C75,
+        #D7C99D
+    );
+}
+
+.food-pendant::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: -7px;
+    width: 16px;
+    height: 22px;
+    background: linear-gradient(
+        135deg,
+        #E9D7A2,
+        #A88B4D
+    );
+    border-radius: 4px 4px 7px 7px;
+    box-shadow:
+        0 5px 15px rgba(239,197,111,.35),
+        0 0 30px rgba(239,197,111,.22);
+}
+
+.lamp-one {
+    left: 30px;
+    height: 65px;
+}
+
+.lamp-two {
+    left: 90px;
+    height: 90px;
+}
+
+/* RIGHT IMAGE */
+
+.food-visual {
+    position: relative;
+    min-width: 0;
+    padding-top: 35px;
+}
+
+.food-image-frame {
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    background: transparent;
+    border-radius: 110px 110px 75px 75px;
+}
+
+.food-image-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    padding: 8px;
+    box-sizing: border-box;
+    transition: transform .6s ease;
+}
+
+.food-image-frame:hover img {
+    transform: scale(1.03);
+}
+
+/* SPOTLIGHT LAMP */
+
+.food-spotlight {
+    position: absolute;
+    top: -95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.spotlight-cord {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 55px;
+    background: #B9A77B;
+}
+
+.spotlight-shade {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 19px;
+    background: linear-gradient(
+        135deg,
+        #E5D5AC,
+        #A99161
+    );
+    clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.spotlight-glow {
+    position: absolute;
+    top: 69px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 65px;
+    background: radial-gradient(
+        ellipse at top,
+        rgba(255,218,145,.12),
+        transparent 75%
+    );
+}
+
+/* BOTTOM TEXT */
+
+.food-bottom {
+    text-align: center;
+    padding-top: 65px;
+}
+
+.food-bottom span {
+    color: #B9B995;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.food-bottom h3 {
+    font-family: "Poltawski Nowy", Georgia, serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 500;
+    color: #EEEAE3;
+    margin: 10px 0 0;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .food-showcase {
+        padding: 45px 4%;
+    }
+
+    .food-panel {
+        padding: 85px 35px 30px;
+    }
+
+    .food-top {
+        gap: 30px;
+    }
+
+    .food-copy h2 {
+        font-size: clamp(38px, 5vw, 52px);
+    }
+
+    .food-image-frame {
+        height: 350px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .food-showcase {
+        padding: 25px 4%;
+    }
+
+    .food-panel {
+        padding: 100px 22px 30px;
+    }
+
+    .food-top {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .food-copy h2 {
+        font-size: 43px;
+    }
+
+    .food-copy p {
+        font-size: 14px;
+    }
+
+    .food-title-lamps {
+        top: -90px;
+        transform: scale(.8);
+        transform-origin: top left;
+    }
+
+    .food-visual {
+        padding-top: 45px;
+    }
+
+    .food-spotlight {
+        top: -75px;
+        transform: translateX(-50%) scale(.85);
+    }
+
+    .food-image-frame {
+        height: 330px;
+        border-radius: 100px 100px 55px 55px;
+    }
+
+    .food-bottom {
+        padding-top: 45px;
+    }
+
+    .food-bottom h3 {
+        font-size: 29px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .food-image-frame {
+        height: 270px;
+    }
+
+    .food-copy h2 {
+        font-size: 37px;
+    }
+
+    .food-btn {
+        padding: 12px 15px;
+    }
+
+}
+
+/* =====================================
+   KAFI FOOD FIRST - CINEMATIC HERO
+===================================== */
+
+.kafi-food-hero {
+    --kfh-green: #4A6136;
+    --kfh-cream: #EEEAE3;
+    --kfh-dark: #18251D;
+  
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 720px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--kfh-dark);
+    color: var(--kfh-cream);
+    font-family: "Roboto", sans-serif;
+  }
+  
+  /* Background */
+  
+  .kfh-background {
+    position: absolute;
+    inset: -4%;
+    z-index: -3;
+    background-image:
+      url("assets/Moody Green and Gold Restaurant Interior.png");
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.08);
+    filter: blur(2px) brightness(.68);
+    will-change: transform;
+  }
+  
+  .kfh-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      linear-gradient(
+        90deg,
+     rgba(10, 22, 16, .92) 0%,
+      rgba(10, 22, 16, .78) 35%,
+      rgba(10, 22, 16, .35) 70%,
+      rgba(10, 22, 16, .25) 100%
+      ),
+      linear-gradient(
+        0deg,
+      rgba(10, 22, 16, .65),
+      transparent 45%,
+      rgba(10, 22, 16, .18)
+      );
+  }
+  
+  /* Top and bottom labels */
+  
+  .kfh-top,
+  .kfh-bottom {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+  }
+  
+  .kfh-top {
+    top: 35px;
+  }
+  
+  .kfh-bottom {
+    bottom: 30px;
+  }
+  
+  .kfh-top span,
+  .kfh-bottom span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: rgba(238, 234, 227, .8);
+  }
+  
+  /* Text */
+  
+  .kfh-content {
+    position: absolute;
+    left: 9%;
+    top: 50%;
+    width: 40%;
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+  
+  .kfh-copy {
+    max-width: 530px;
+  }
+  
+  .kfh-eyebrow {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #C4B68E;
+    margin-bottom: 23px;
+  }
+  
+  .kfh-copy h1 {
+    font-family: "Poltawski Nowy", serif;
+    font-size: clamp(65px, 7vw, 105px);
+    font-weight: 400;
+    line-height: .94;
+    letter-spacing: -4px;
+    margin: 0;
+    color: var(--kfh-cream);
+  }
+  
+  .kfh-copy h1 em {
+    color: #C5B68F;
+    font-weight: 400;
+  }
+  
+  .kfh-copy p {
+    max-width: 350px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(238, 234, 227, .72);
+    margin: 28px 0;
+  }
+  
+  .kfh-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding: 16px 22px;
+    color: #18251D;
+    background: #D5C9A7;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 20px;
+    transition: .35s ease;
+  }
+  
+  .kfh-button:hover {
+    background: var(--kfh-cream);
+    transform: translateY(-4px);
+  }
+  
+  .kfh-button span {
+    font-size: 27px;
+  }
+  
+  /* Food scene */
+  
+  .kfh-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  
+  .kfh-dish {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  
+  .kfh-dish-float {
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+  }
+  
+  .kfh-dish img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 25px 24px rgba(0, 0, 0, .35));
+  }
+  
+  /* Main dish */
+  
+  .kfh-dish-main {
+    width: min(43vw, 490px);
+    height: min(43vw, 590px);
+    right: 9%;
+    top: 12%;
+    z-index: 3;
+  }
+  
+  /* Salad */
+  
+  .kfh-dish-salad {
+    width: min(20vw, 270px);
+    height: min(20vw, 270px);
+    right: 32%;
+    top: 5%;
+    z-index: 4;
+  }
+  
+  /* Chicken */
+  
+  .kfh-dish-chicken {
+    width: min(23vw, 310px);
+    height: min(23vw, 310px);
+    right: -2%;
+    bottom: 6%;
+    z-index: 5;
+  }
+  
+  /* Pizza */
+  
+  .kfh-dish-pizza {
+    width: min(22vw, 290px);
+    height: min(22vw, 290px);
+    right: 30%;
+    bottom: 5%;
+    z-index: 2;
+  }
+  
+  /* Decorative details */
+  
+  .kfh-deco {
+    position: absolute;
+    color: #D5C9A7;
+    font-size: 34px;
+    opacity: .8;
+  }
+  
+  .kfh-deco-one {
+    top: 20%;
+    right: 8%;
+  }
+  
+  .kfh-deco-two {
+    bottom: 24%;
+    right: 44%;
+    font-size: 22px;
+  }
+  
+  .kfh-stamp {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    right: 7%;
+    top: 17%;
+    border: 1px solid rgba(213, 201, 167, .7);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #D5C9A7;
+    transform: rotate(12deg);
+    z-index: 6;
+  }
+  
+  .kfh-stamp span {
+    font-size: 7px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+  }
+  
+  .kfh-stamp strong {
+    font-family: "Poltawski Nowy", serif;
+    font-size: 19px;
+    line-height: .95;
+  }
+  
+  /* Entrance states */
+  
+  .kfh-copy,
+  .kfh-top,
+  .kfh-bottom {
+    opacity: 0;
+  }
+  
+  /* =====================================
+     TABLET
+  ===================================== */
+  
+  @media (max-width: 900px) {
+    .kafi-food-hero {
+      min-height: 760px;
+    }
+  
+    .kfh-content {
+      left: 6%;
+      width: 46%;
+    }
+  
+    .kfh-copy h1 {
+      font-size: clamp(58px, 8vw, 78px);
+    }
+  
+    .kfh-dish-main {
+      width: 48vw;
+      height: 48vw;
+      right: 1%;
+    }
+  
+    .kfh-dish-salad {
+      width: 23vw;
+      height: 23vw;
+      right: 34%;
+    }
+  
+    .kfh-dish-chicken {
+      width: 26vw;
+      height: 26vw;
+    }
+  
+    .kfh-dish-pizza {
+      width: 24vw;
+      height: 24vw;
+      right: 32%;
+    }
+  
+    .kfh-stamp {
+      width: 85px;
+      height: 85px;
+    }
+  }
+  
+  /* =====================================
+     MOBILE
+  ===================================== */
+  
+  @media (max-width: 600px) {
+
+    .kafi-food-hero {
+      height: max(820px, 100svh);
+      min-height: 820px;
+      overflow: hidden;
+    }
+  
+    .kfh-background {
+      background-position: 58% center;
+      transform: scale(1.05);
+    }
+  
+    .kfh-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(13,25,19,.78) 0%,
+        rgba(13,25,19,.58) 48%,
+        rgba(13,25,19,.88) 100%
+      );
+    }
+  
+    /* النص والزرار في الجزء العلوي */
+    .kfh-content {
+      left: 6%;
+      top: 11%;
+      transform: none;
+      width: 88%;
+      text-align: center;
+    }
+  
+    .kfh-copy {
+      max-width: 100%;
+    }
+  
+    .kfh-eyebrow {
+      font-size: 8px;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+  
+    .kfh-copy h1 {
+      font-size: clamp(52px, 13.5vw, 68px);
+      line-height: .96;
+      letter-spacing: -2px;
+    }
+  
+    .kfh-copy p {
+      max-width: 290px;
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 15px auto 18px;
+    }
+  
+    .kfh-button {
+      padding: 13px 18px;
+      font-size: 8px;
+    }
+  
+    /* مجموعة الأطباق في الجزء السفلي */
+    .kfh-scene {
+      position: absolute;
+      inset: 0;
+    }
+  
+    .kfh-dish-main {
+      width: 68vw;
+      height: 68vw;
+      right: 16%;
+      top: 49%;
+      z-index: 3;
+    }
+  
+    .kfh-dish-salad {
+      width: 33vw;
+      height: 33vw;
+      right: 65%;
+      top: 42%;
+      z-index: 4;
+    }
+  
+    .kfh-dish-chicken {
+      width: 37vw;
+      height: 37vw;
+      right: -8%;
+      bottom: 15%;
+      z-index: 5;
+    }
+  
+    .kfh-dish-pizza {
+      width: 36vw;
+      height: 36vw;
+      right: 47%;
+      bottom: 8%;
+      z-index: 2;
+    }
+  
+    .kfh-dish img {
+      filter: drop-shadow(0 15px 17px rgba(0,0,0,.32));
+    }
+  
+    .kfh-deco-one {
+      top: 44%;
+      right: 8%;
+    }
+  
+    .kfh-deco-two {
+      bottom: 29%;
+      right: 42%;
+    }
+  
+    .kfh-bottom {
+      bottom: 18px;
+    }
+  
+    .kfh-bottom span {
+      font-size: 7px;
+      letter-spacing: 1.5px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .kafi-food-hero * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  
+
+/* =================================
+   KAFI - ABOUT SECTION
+================================= */
+
+.about-section {
+    position: relative;
+    width: 100%;
+    padding: 110px 8%;
+    background: linear-gradient(
+        135deg,
+        #686E56 0%,
+        #777B63 50%,
+        #6C7259 100%
+    );
+    overflow: hidden;
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+/* Soft decorative lighting */
+
+.about-section::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: -250px;
+    right: -100px;
+    border-radius: 50%;
+    background: rgba(224, 205, 160, 0.08);
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* MAIN LAYOUT */
+
+.about-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+    align-items: center;
+    gap: 80px;
+    box-sizing: border-box;
+}
+
+/* TEXT CONTENT */
+
+.about-copy {
+    width: 100%;
+    max-width: 520px;
+}
+
+.about-label {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.about-label span {
+    color: #E7D9B9;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.about-label i {
+    display: block;
+    width: 65px;
+    height: 1px;
+    background: #D1BF94;
+}
+
+.about-copy h2 {
+    margin: 0 0 28px;
+    color: #F4EDE0;
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.about-copy h2 span {
+    display: block;
+    color: #DCC99E;
+    font-style: italic;
+}
+
+.about-copy p {
+    max-width: 470px;
+    margin: 0 0 32px;
+
+    color: rgba(248, 242, 228, 0.85);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* STORY LINK */
+
+.about-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+
+    color: #F4EBDD;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    padding-bottom: 10px;
+    border-bottom: 1px solid #CDBB91;
+
+    transition: all 0.3s ease;
+}
+
+.about-link:hover {
+    color: #E1CDA1;
+    gap: 26px;
+}
+
+/* IMAGE AREA */
+
+.about-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+/* REMOVE OLD BACKDROP */
+
+.about-image-backdrop {
+    display: none !important;
+}
+
+/* ARCH IMAGE */
+
+.about-arch {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    height: 540px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    border-radius: 230px 230px 8px 8px;
+    border: 1px solid rgba(235, 220, 185, 0.55);
+
+    box-sizing: border-box;
+}
+
+.about-arch img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.8s ease;
+}
+
+.about-arch:hover img {
+    transform: scale(1.04);
+}
+
+/* IMAGE CAPTION */
+
+.about-image-caption {
+    position: relative;
+    display: flex;
+
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 18px;
+    padding: 0;
+
+    color: #F0E5CD;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 900px) {
+
+    .about-section {
+        padding: 85px 7%;
+    }
+
+    .about-wrap {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .about-copy {
+        max-width: 650px;
+    }
+
+    .about-arch {
+        height: 500px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+    .about-section {
+        padding: 70px 6%;
+    }
+
+    .about-wrap {
+        gap: 40px;
+    }
+
+    .about-copy h2 {
+        font-size: 48px;
+    }
+
+    .about-copy p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .about-arch {
+        height: 390px;
+        border-radius: 170px 170px 8px 8px;
+    }
+
+    .about-image-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Remove decorative green shape behind image */
+
+.about-image-backdrop {
+    display: none !important;
+}
+
+.about-visual::before,
+.about-visual::after,
+.about-arch::before,
+.about-arch::after {
+    display: none !important;
+    content: none !important;
+}
+/* About Description */
+.about-copy p {
+    font-size: 19px !important;
+    line-height: 1.8 !important;
+}
+
+/* Reduce About bottom spacing */
+.about-section {
+    padding-bottom: 65px !important;
+}
+
+@media (max-width: 650px) {
+
+   
+    .food-top {
+        gap: 15px !important;
+        row-gap: 15px !important;
+    }
+
+   
+    .food-visual {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    
+    .food-bottom {
+        margin-top: 15px !important;
+        padding-top: 0 !important;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .foot-grid > div:nth-child(2) {
+        width: 100%;
+        max-width: 340px;
+        justify-self: center;
+        padding-left: 35px;
+        box-sizing: border-box;
+    }
+
+    .foot-grid > div:nth-child(2) p {
+        font-size: 15px;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    .foot-grid > div:nth-child(2)::before {
+        left: 0;
+        width: 17px;
+        height: 22px;
+    }
+
+}
+
+.footer-locations h4 {
+    margin-bottom: 18px;
+}
+
+.footer-location {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.footer-location i {
+    flex-shrink: 0;
+    color: #4A6136;
+    font-size: 19px;
+    margin-top: 4px;
+}
+
+.footer-location:hover {
+    color: #4A6136;
+}
+
+@media (max-width: 650px) {
+    .footer-locations {
+        width: 100%;
+    }
+
+    .footer-location {
+        font-size: 15px;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+}
+
+/* FOOTER LOCATIONS - FINAL FIX */
+
+/* Remove the old single icon */
+.foot-grid > div:nth-child(2)::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Remove the extra empty space */
+.foot-grid > div:nth-child(2) {
+    padding-left: 0 !important;
+}
+
+/* Each location link */
+.footer-locations .footer-location {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 15px;
+    text-decoration: none;
+    color: #2A2A2A;
+}
+
+/* Hide the old Font Awesome element */
+.footer-locations .footer-location i {
+    display: none !important;
+}
+
+/* Draw a separate pin for every location */
+.footer-locations .footer-location::before {
+    content: "";
+    display: block;
+    flex: 0 0 19px;
+    width: 15px;
+    height: 19px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath fill='%234A6136' d='M192 0C86 0 0 86 0 192c0 77.4 27 99 172.3 309.7 9.5 13.8 29.9 13.8 39.4 0C357 291 384 269.4 384 192 384 86 298 0 192 0zm0 272a80 80 0 1 1 0-160 80 80 0 0 1 0 160z'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+@media (max-width: 600px) {
+    .foot-grid > div:nth-child(2) {
+        padding-left: 0 !important;
+    }
+
+    .footer-locations {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .footer-locations .footer-location {
+        font-size: 15px;
+        gap: 10px !important;
+    }
+}
+@media (max-width: 600px) {
+    .footer-locations {
+        width: fit-content !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: left !important;
+    }
+
+    .footer-locations .footer-location {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        gap: 10px !important;
+    }
+}
+
+
+
